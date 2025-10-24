@@ -6,3 +6,7 @@ lint:
 build:
 	go mod vendor
 	go build -ldflags "-w -s" -o aeza-agnet cmd/aeza-agent/main.go
+
+# use command for build & up rabbit
+rabbit-up:
+	docker compose up -d --build

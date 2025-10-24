@@ -1,6 +1,9 @@
 package command
 
 import (
+	"os"
+
+	_ "github.com/joho/godotenv/autoload"
 	amqp "github.com/rabbitmq/amqp091-go"
 
 	"github.com/spf13/cobra"
@@ -15,7 +18,7 @@ var SendCmd = &cobra.Command{
 	Short: constname.ShortSendCmd,
 	Long:  constname.LongSendCmd,
 	RunE: func(cmd *cobra.Command, args []string) error {
-		channel := "hello"
+		channel := os.Getenv("CHANNEL_READ")
 
 		connect, err := rabbit.Connect()
 		if err != nil {

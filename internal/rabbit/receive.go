@@ -19,7 +19,6 @@ func Receive(ch *amqp.Channel, queue string) error {
 		nil,   // args
 	)
 	if err != nil {
-		fmt.Println(2)
 		return err
 	}
 

@@ -1,4 +1,4 @@
-module github.com/deniskorbakov/skeleton-cli-go
+module sourcecraft.dev/zhaba-team/aeza-agent
 
 go 1.25
 

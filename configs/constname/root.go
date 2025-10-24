@@ -2,14 +2,14 @@ package constname
 
 const (
 	// UseRootCmd App name and default name command
-	UseRootCmd = `cli`
+	UseRootCmd = `aeza-agent`
 
 	// LongRootCmd Long description root command
-	LongRootCmd = `cli is a example util`
+	LongRootCmd = `aeza-agent is a example util`
 
 	// ExampleRootCmd Example use command
 	ExampleRootCmd = `
 #Run command for start
-cli example
+aeza-agent example
 `
 )

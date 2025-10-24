@@ -5,10 +5,10 @@ import (
 	"os"
 
 	"github.com/charmbracelet/fang"
-	"github.com/deniskorbakov/skeleton-cli-go/configs/constname"
-	"github.com/deniskorbakov/skeleton-cli-go/internal/component/output"
-	"github.com/deniskorbakov/skeleton-cli-go/internal/version"
 	"github.com/spf13/cobra"
+	"sourcecraft.dev/zhaba-team/aeza-agent/configs/constname"
+	"sourcecraft.dev/zhaba-team/aeza-agent/internal/component/output"
+	"sourcecraft.dev/zhaba-team/aeza-agent/internal/version"
 )
 
 // Run Start app with cobra cmd

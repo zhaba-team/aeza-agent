@@ -1,8 +1,8 @@
 # Skeleton CLI GO
 
-![Go Report Card](https://goreportcard.com/badge/github.com/deniskorbakov/skeleton-cli-go)
+![Go Report Card](https://goreportcard.com/badge/sourcecraft.dev/zhaba-team/aeza-agent)
 ![Release](https://img.shields.io/github/release/deniskorbakov/skeleton-cli-go?status.svg)
-![Action Lint](https://github.com/deniskorbakov/skeleton-cli-go/actions/workflows/lint.yml/badge.svg)
+![Action Lint](https://sourcecraft.dev/zhaba-team/aeza-agent/actions/workflows/lint.yml/badge.svg)
 ![GitHub Repo stars](https://img.shields.io/github/stars/deniskorbakov/skeleton-cli-go)
 
 A template for creating console applications on go using TUI
@@ -22,7 +22,7 @@ What do you get:
 clone the repository
 
 ```bash
-git clone https://github.com/deniskorbakov/skeleton-cli-go.git
+git clone https://sourcecraft.dev/zhaba-team/aeza-agent.git
 ````
 
 go to the project folder

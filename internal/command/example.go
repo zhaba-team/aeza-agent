@@ -1,10 +1,10 @@
 package command
 
 import (
-	"github.com/deniskorbakov/skeleton-cli-go/configs/constname"
-	"github.com/deniskorbakov/skeleton-cli-go/internal/component/form"
-	"github.com/deniskorbakov/skeleton-cli-go/internal/component/output"
 	"github.com/spf13/cobra"
+	"sourcecraft.dev/zhaba-team/aeza-agent/configs/constname"
+	"sourcecraft.dev/zhaba-team/aeza-agent/internal/component/form"
+	"sourcecraft.dev/zhaba-team/aeza-agent/internal/component/output"
 )
 
 // exampleCmd Command for build pipeline

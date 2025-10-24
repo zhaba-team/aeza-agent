@@ -2,10 +2,10 @@ package command
 
 import (
 	amqp "github.com/rabbitmq/amqp091-go"
-	"github.com/spf13/cobra"
-	"sourcecraft.dev/zhaba-team/aeza-agent/internal/rabbit"
 
+	"github.com/spf13/cobra"
 	"sourcecraft.dev/zhaba-team/aeza-agent/configs/constname"
+	"sourcecraft.dev/zhaba-team/aeza-agent/internal/rabbit"
 )
 
 // runCmd Command for build pipeline
@@ -14,6 +14,8 @@ var runCmd = &cobra.Command{
 	Short: constname.ShortRunCmd,
 	Long:  constname.LongRunCmd,
 	RunE: func(cmd *cobra.Command, args []string) error {
+		channel := "hello"
+
 		connect, err := rabbit.Connect()
 		if err != nil {
 			return err
@@ -36,12 +38,7 @@ var runCmd = &cobra.Command{
 			}
 		}(ch)
 
-		q, err := rabbit.Queue("hello", ch)
-		if err != nil {
-			return err
-		}
-
-		err = rabbit.Send(ch, q.Name, "Hello World")
+		q, err := rabbit.Queue(channel, ch)
 		if err != nil {
 			return err
 		}

@@ -5,7 +5,7 @@ lint:
 # use command for build app
 build:
 	go mod vendor
-	go build -ldflags "-w -s" -o aeza-agnet cmd/aeza-agent/main.go
+	go build -ldflags "-w -s" -o aeza-agent cmd/aeza-agent/main.go
 
 # use command for build & up rabbit
 rabbit-up:

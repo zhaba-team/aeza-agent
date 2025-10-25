@@ -55,8 +55,8 @@ var sendCmd = &cobra.Command{
 		go func() {
 			for {
 				readMessage := message.ReadMessage{
-					Domain: "yandex.ru",
-					Type:   "http",
+					Address: "yandex.ru",
+					Type:    "http",
 				}
 
 				jsonData, err := json.Marshal(readMessage)

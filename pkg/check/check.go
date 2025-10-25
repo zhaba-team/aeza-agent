@@ -15,11 +15,11 @@ func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 
 	switch mess.Type {
 	case "http":
-		if mess.Domain == "" {
-			return nil, fmt.Errorf("domain is empty")
+		if mess.Address == "" {
+			return nil, fmt.Errorf("address is empty")
 		}
 
-		response, err := Get(mess.Domain)
+		response, err := Get(mess.Address)
 		if err != nil {
 			return nil, err
 		}

@@ -2,6 +2,9 @@ package message
 
 type PushMessage struct {
 	HttpResponse *HttpResponse `json:"http_response"`
+	AgentId      string        `json:"agent_id"`
+	TaskId       string        `json:"task_id"`
+	Type         string        `json:"type"`
 }
 
 type HttpResponse struct {

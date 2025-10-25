@@ -20,6 +20,7 @@ var runCmd = &cobra.Command{
 	Long:  constname.LongRunCmd,
 	RunE: func(cmd *cobra.Command, args []string) error {
 		channel := os.Getenv("CHANNEL_READ")
+		exchange := os.Getenv("EXCHANGE_NAME")
 
 		connect, err := rabbit.Connect()
 		if err != nil {
@@ -43,7 +44,17 @@ var runCmd = &cobra.Command{
 			}
 		}(ch)
 
+		err = rabbit.Exchange(exchange, ch)
+		if err != nil {
+			return err
+		}
+
 		q, err := rabbit.Queue(channel, ch)
+		if err != nil {
+			return err
+		}
+
+		err = rabbit.QueueBind(exchange, q.Name, ch)
 		if err != nil {
 			return err
 		}

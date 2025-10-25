@@ -17,3 +17,13 @@ func Queue(chName string, ch *amqp.Channel) (*amqp.Queue, error) {
 
 	return &q, nil
 }
+
+func QueueBind(exchangeName string, queueName string, ch *amqp.Channel) error {
+	return ch.QueueBind(
+		queueName,    // queue name
+		"",           // routing key
+		exchangeName, // exchange
+		false,
+		nil,
+	)
+}

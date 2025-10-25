@@ -5,6 +5,7 @@ import (
 
 	_ "github.com/joho/godotenv/autoload"
 	amqp "github.com/rabbitmq/amqp091-go"
+	"sourcecraft.dev/zhaba-team/aeza-agent/internal/server"
 
 	"github.com/spf13/cobra"
 	"sourcecraft.dev/zhaba-team/aeza-agent/configs/constname"
@@ -45,6 +46,13 @@ var runCmd = &cobra.Command{
 		if err != nil {
 			return err
 		}
+
+		// Создаем монитор для отслеживания состояния RabbitMQ
+		monitor := rabbit.NewMonitor(connect, ch, q.Name)
+
+		// Запускаем HTTP сервер
+		httpServer := server.NewServer(monitor)
+		go httpServer.Start()
 
 		err = rabbit.Receive(ch, q.Name)
 		if err != nil {

@@ -1,10 +1,17 @@
 package message
 
+type TypeResult string
+
+const (
+	Positive TypeResult = "positive"
+	Negative TypeResult = "negative"
+)
+
 type PushMessage struct {
-	HttpResponse *HttpResponse `json:"http_response"`
-	AgentId      string        `json:"agent_id"`
-	TaskId       string        `json:"task_id"`
-	Type         string        `json:"type"`
+	Content string     `json:"content"`
+	AgentId string     `json:"agent_id"`
+	TaskId  string     `json:"task_id"`
+	Type    TypeResult `json:"type"`
 }
 
 type HttpResponse struct {

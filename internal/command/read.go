@@ -78,7 +78,7 @@ var readCmd = &cobra.Command{
 					continue
 				}
 
-				fmt.Println(mess.HttpResponse.Status)
+				fmt.Println(mess.Content)
 			}
 		}()
 

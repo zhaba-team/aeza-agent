@@ -46,15 +46,16 @@ func Receive(chRead *amqp.Channel, queue string) error {
 			}
 
 			pushMessage, err := check.Check(mess)
-			if err != nil {
+			if err != nil || pushMessage == nil {
+				pushMessage = &message.PushMessage{}
+				pushMessage.Type = message.Negative
+				pushMessage.Content = err.Error()
+
 				fmt.Printf("Error check: %v\n", err)
 			}
 
-			if pushMessage == nil {
-				pushMessage = &message.PushMessage{}
-
-				fmt.Printf("Error: pushMessage is nil\n")
-			}
+			pushMessage.TaskId = mess.Id
+			pushMessage.AgentId = os.Getenv("AGENT_ID")
 
 			err = sendReadeMessage(pushMessage)
 			if err != nil {

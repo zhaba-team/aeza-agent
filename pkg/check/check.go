@@ -1,6 +1,7 @@
 package check
 
 import (
+	"encoding/json"
 	"fmt"
 
 	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/message"
@@ -24,7 +25,13 @@ func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 			return nil, err
 		}
 
-		pushMessage.HttpResponse = response
+		jsonData, err := json.Marshal(response)
+		if err != nil {
+			return nil, err
+		}
+
+		pushMessage.Content = string(jsonData)
+		pushMessage.Type = message.Positive
 
 		return pushMessage, nil
 	default:

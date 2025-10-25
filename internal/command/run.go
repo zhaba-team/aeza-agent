@@ -3,8 +3,9 @@ package command
 import (
 	"os"
 
-	_ "github.com/joho/godotenv/autoload"
 	amqp "github.com/rabbitmq/amqp091-go"
+
+	_ "github.com/joho/godotenv/autoload"
 	"sourcecraft.dev/zhaba-team/aeza-agent/internal/server"
 
 	"github.com/spf13/cobra"
@@ -47,10 +48,8 @@ var runCmd = &cobra.Command{
 			return err
 		}
 
-		// Создаем монитор для отслеживания состояния RabbitMQ
 		monitor := rabbit.NewMonitor(connect, ch, q.Name)
 
-		// Запускаем HTTP сервер
 		httpServer := server.NewServer(monitor)
 		go httpServer.Start()
 

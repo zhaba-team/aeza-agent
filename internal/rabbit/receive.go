@@ -4,10 +4,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"time"
 
 	amqp "github.com/rabbitmq/amqp091-go"
+
 	"sourcecraft.dev/zhaba-team/aeza-agent/internal/component/output"
+	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/check"
 	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/message"
 )
 
@@ -25,7 +26,51 @@ func Receive(chRead *amqp.Channel, queue string) error {
 		return err
 	}
 
-	//todo delete after test
+	var forever chan struct{}
+
+	go func() {
+		for d := range msgs {
+			mess := new(message.ReadMessage)
+
+			err = json.Unmarshal(d.Body, &mess)
+			if err != nil {
+				fmt.Printf("Error unmarshal message: %v\n", err)
+				continue
+			}
+
+			fmt.Printf("Received a message: %v\n", mess)
+
+			if mess == nil {
+				fmt.Printf("Error: unmarshalled message is nil\n")
+				continue
+			}
+
+			pushMessage, err := check.Check(mess)
+			if err != nil {
+				fmt.Printf("Error check: %v\n", err)
+				continue
+			}
+
+			if pushMessage == nil {
+				fmt.Printf("Error: pushMessage is nil\n")
+				continue
+			}
+
+			err = sendReadeMessage(pushMessage)
+			if err != nil {
+				fmt.Printf("Error sendReadeMessage: %v\n", err)
+				continue
+			}
+		}
+	}()
+
+	output.Green("\n[*] Waiting for messages. To exit press CTRL+C")
+	<-forever
+
+	return nil
+}
+
+func sendReadeMessage(pushMessage *message.PushMessage) error {
 	channel := os.Getenv("CHANNEL_PUSH")
 
 	connect, err := Connect()
@@ -55,45 +100,10 @@ func Receive(chRead *amqp.Channel, queue string) error {
 		return err
 	}
 
-	go func() {
-		for {
-			readMessage := message.ReadMessage{
-				Domain: "google.com",
-			}
+	jsonData, err := json.Marshal(pushMessage)
+	if err != nil {
+		return err
+	}
 
-			jsonData, err := json.Marshal(readMessage)
-			if err != nil {
-				fmt.Printf("Error marshal message: %v\n", err)
-			}
-
-			err = Send(ch, q.Name, jsonData)
-			if err != nil {
-				fmt.Printf("Error sending message: %v\n", err)
-			} else {
-				fmt.Printf("Message sent: %s\n", jsonData)
-			}
-			time.Sleep(10 * time.Second)
-		}
-	}()
-	//todo delete after test
-
-	var forever chan struct{}
-
-	go func() {
-		for d := range msgs {
-			mess := new(message.ReadMessage)
-
-			err = json.Unmarshal(d.Body, &mess)
-			if err != nil {
-				fmt.Printf("Error unmarshal message: %v\n", err)
-			}
-
-			fmt.Printf("Received a domain: %s\n", mess.Domain)
-		}
-	}()
-
-	output.Green("\n[*] Waiting for messages. To exit press CTRL+C")
-	<-forever
-
-	return nil
+	return Send(ch, q.Name, jsonData)
 }

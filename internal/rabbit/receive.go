@@ -48,18 +48,17 @@ func Receive(chRead *amqp.Channel, queue string) error {
 			pushMessage, err := check.Check(mess)
 			if err != nil {
 				fmt.Printf("Error check: %v\n", err)
-				continue
 			}
 
 			if pushMessage == nil {
+				pushMessage = &message.PushMessage{}
+
 				fmt.Printf("Error: pushMessage is nil\n")
-				continue
 			}
 
 			err = sendReadeMessage(pushMessage)
 			if err != nil {
 				fmt.Printf("Error sendReadeMessage: %v\n", err)
-				continue
 			}
 		}
 	}()

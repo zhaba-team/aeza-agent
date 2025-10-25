@@ -7,11 +7,11 @@ import (
 )
 
 func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
+	pushMessage := new(message.PushMessage)
+
 	if mess == nil {
 		return nil, fmt.Errorf("message is nil")
 	}
-
-	pushMessage := &message.PushMessage{}
 
 	switch mess.Type {
 	case "http":
@@ -25,6 +25,7 @@ func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 		}
 
 		pushMessage.HttpResponse = response
+
 		return pushMessage, nil
 	default:
 		return nil, fmt.Errorf("unknown message type: %s", mess.Type)

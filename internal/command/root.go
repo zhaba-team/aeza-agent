@@ -25,7 +25,8 @@ func Run() {
 	// Add all command in your app
 	cmd.AddCommand(
 		runCmd,
-		SendCmd,
+		sendCmd,
+		readCmd,
 	)
 
 	if err := fang.Execute(

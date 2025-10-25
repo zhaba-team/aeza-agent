@@ -16,7 +16,7 @@ import (
 )
 
 // SendCmd Command for example send
-var SendCmd = &cobra.Command{
+var sendCmd = &cobra.Command{
 	Use:   constname.UseSendCmd,
 	Short: constname.ShortSendCmd,
 	Long:  constname.LongSendCmd,
@@ -55,7 +55,7 @@ var SendCmd = &cobra.Command{
 		go func() {
 			for {
 				readMessage := message.ReadMessage{
-					Domain: "google.com",
+					Domain: "yandex.ru",
 					Type:   "http",
 				}
 

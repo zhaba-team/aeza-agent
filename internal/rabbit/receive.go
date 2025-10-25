@@ -1,13 +1,14 @@
 package rabbit
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"time"
 
 	amqp "github.com/rabbitmq/amqp091-go"
-
 	"sourcecraft.dev/zhaba-team/aeza-agent/internal/component/output"
+	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/message"
 )
 
 func Receive(chRead *amqp.Channel, queue string) error {
@@ -56,14 +57,22 @@ func Receive(chRead *amqp.Channel, queue string) error {
 
 	go func() {
 		for {
-			message := "Hello World - " + time.Now().Format("2006-01-02 15:04:05")
-			err = Send(ch, q.Name, message)
+			readMessage := message.ReadMessage{
+				Domain: "google.com",
+			}
+
+			jsonData, err := json.Marshal(readMessage)
+			if err != nil {
+				fmt.Printf("Error marshal message: %v\n", err)
+			}
+
+			err = Send(ch, q.Name, jsonData)
 			if err != nil {
 				fmt.Printf("Error sending message: %v\n", err)
 			} else {
-				fmt.Printf("Message sent: %s\n", message)
+				fmt.Printf("Message sent: %s\n", jsonData)
 			}
-			time.Sleep(5 * time.Second)
+			time.Sleep(10 * time.Second)
 		}
 	}()
 	//todo delete after test
@@ -72,7 +81,14 @@ func Receive(chRead *amqp.Channel, queue string) error {
 
 	go func() {
 		for d := range msgs {
-			fmt.Printf("Received a message: %s\n", d.Body)
+			mess := new(message.ReadMessage)
+
+			err = json.Unmarshal(d.Body, &mess)
+			if err != nil {
+				fmt.Printf("Error unmarshal message: %v\n", err)
+			}
+
+			fmt.Printf("Received a domain: %s\n", mess.Domain)
 		}
 	}()
 

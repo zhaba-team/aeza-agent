@@ -7,7 +7,7 @@ import (
 	amqp "github.com/rabbitmq/amqp091-go"
 )
 
-func Send(ch *amqp.Channel, queue string, body string) error {
+func Send(ch *amqp.Channel, queue string, body []byte) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
@@ -18,7 +18,7 @@ func Send(ch *amqp.Channel, queue string, body string) error {
 		false, // immediate
 		amqp.Publishing{
 			ContentType: "text/plain",
-			Body:        []byte(body),
+			Body:        body,
 		})
 	if err != nil {
 		return err

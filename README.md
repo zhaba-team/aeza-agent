@@ -28,7 +28,7 @@ git clone https://sourcecraft.dev/zhaba-team/aeza-agent.git
 go to the project folder
 
 ```bash
-cd skeleton-cli-go
+cd aeza-agent
 ````
 
 build the app
@@ -37,10 +37,10 @@ build the app
 make build
 ```
 
-launch the app
+launch the server and listen rabbit
 
 ```bash
-./cli
+./aeza-agent run
 ```
 
 ## 📖 Examples & Usage

@@ -62,6 +62,8 @@ func Tcp(url string) (*message.HttpResponse, error) {
 		return nil, err
 	}
 
+	currentUrl = removeHTTPPrefix(currentUrl)
+
 	if !strings.Contains(currentUrl, ":") {
 		currentUrl = currentUrl + ":80"
 	}
@@ -82,4 +84,16 @@ func Tcp(url string) (*message.HttpResponse, error) {
 		Body:     "",
 		Duration: responseTime.Milliseconds(),
 	}, nil
+}
+
+func removeHTTPPrefix(url string) string {
+	if strings.HasPrefix(url, "http://") {
+		return strings.TrimPrefix(url, "http://")
+	}
+
+	if strings.HasPrefix(url, "https://") {
+		return strings.TrimPrefix(url, "https://")
+	}
+
+	return url
 }

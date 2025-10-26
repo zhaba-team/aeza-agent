@@ -7,14 +7,11 @@ import (
 	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/message"
 )
 
-var (
-	err error
-
-	response     any
-	fullResponse *message.FullCheckResponse
-)
-
 func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
+	var err error
+	var response any
+
+	fullResponse := new(message.FullCheckResponse)
 	pushMessage := new(message.PushMessage)
 
 	if mess == nil {

@@ -7,10 +7,14 @@ import (
 	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/message"
 )
 
-func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
-	var err error
-	var response any
+var (
+	err error
 
+	response     any
+	fullResponse *message.FullCheckResponse
+)
+
+func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 	pushMessage := new(message.PushMessage)
 
 	if mess == nil {
@@ -47,7 +51,14 @@ func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 		if err != nil {
 			return nil, err
 		}
+	case "fullcheck":
+		responsePing, _ := Ping(mess.Address)
+		responseGet, _ := Get(mess.Address)
+		responseDns, _ := Dns(mess.Address)
 
+		fullResponse.PingResponse = *responsePing
+		fullResponse.HttpResponse = *responseGet
+		fullResponse.DnsResponse = *responseDns
 	default:
 		return nil, fmt.Errorf("unknown message type: %s", mess.Type)
 	}

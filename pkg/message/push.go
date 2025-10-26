@@ -44,3 +44,9 @@ type TracerouteResponse struct {
 	Ips       []string          `json:"ips"`
 	Rtts      [][]time.Duration `json:"rtts"`
 }
+
+type FullCheckResponse struct {
+	PingResponse PingResponse `json:"ping"`
+	HttpResponse HttpResponse `json:"http"`
+	DnsResponse  DnsResponse  `json:"dns"`
+}

@@ -1,5 +1,7 @@
 package message
 
+import "time"
+
 type TypeResult string
 
 const (
@@ -35,4 +37,10 @@ type DnsResponse struct {
 	MX   []string `json:"mx"`
 	NS   []string `json:"ns"`
 	TXT  []string `json:"txt"`
+}
+
+type TracerouteResponse struct {
+	Distances []int             `json:"distance"`
+	Ips       []string          `json:"ips"`
+	Rtts      [][]time.Duration `json:"rtts"`
 }

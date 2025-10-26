@@ -42,6 +42,12 @@ func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 		if err != nil {
 			return nil, err
 		}
+	case "traceroute":
+		response, err = Traceroute(mess.Address)
+		if err != nil {
+			return nil, err
+		}
+
 	default:
 		return nil, fmt.Errorf("unknown message type: %s", mess.Type)
 	}

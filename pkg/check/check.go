@@ -52,13 +52,20 @@ func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 			return nil, err
 		}
 	case "fullcheck":
-		responsePing, _ := Ping(mess.Address)
-		responseGet, _ := Get(mess.Address)
-		responseDns, _ := Dns(mess.Address)
+		responsePing, err := Ping(mess.Address)
+		if err == nil {
+			fullResponse.PingResponse = responsePing
+		}
 
-		fullResponse.PingResponse = *responsePing
-		fullResponse.HttpResponse = *responseGet
-		fullResponse.DnsResponse = *responseDns
+		responseGet, err := Get(mess.Address)
+		if err == nil {
+			fullResponse.HttpResponse = responseGet
+		}
+
+		responseDns, err := Dns(mess.Address)
+		if err == nil {
+			fullResponse.DnsResponse = responseDns
+		}
 
 		response = fullResponse
 	default:

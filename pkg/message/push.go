@@ -46,7 +46,7 @@ type TracerouteResponse struct {
 }
 
 type FullCheckResponse struct {
-	PingResponse PingResponse `json:"ping"`
-	HttpResponse HttpResponse `json:"http"`
-	DnsResponse  DnsResponse  `json:"dns"`
+	PingResponse *PingResponse `json:"ping"`
+	HttpResponse *HttpResponse `json:"http"`
+	DnsResponse  *DnsResponse  `json:"dns"`
 }

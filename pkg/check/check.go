@@ -59,6 +59,8 @@ func Check(mess *message.ReadMessage) (*message.PushMessage, error) {
 		fullResponse.PingResponse = *responsePing
 		fullResponse.HttpResponse = *responseGet
 		fullResponse.DnsResponse = *responseDns
+
+		response = fullResponse
 	default:
 		return nil, fmt.Errorf("unknown message type: %s", mess.Type)
 	}

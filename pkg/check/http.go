@@ -3,18 +3,13 @@ package check
 import (
 	"io"
 	"io/ioutil"
+	"net"
 	"net/http"
 	"strings"
 	"time"
 
 	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/message"
 )
-
-type HttpResponse struct {
-	Status       int               `json:"status"`
-	Headers      map[string]string `json:"headers"`
-	TimeResponse int64             `json:"time_response"`
-}
 
 func Get(url string) (*message.HttpResponse, error) {
 	currentUrl, err := ExecuteUrl(url)
@@ -57,6 +52,34 @@ func Get(url string) (*message.HttpResponse, error) {
 		Status:   resp.StatusCode,
 		Headers:  headers,
 		Body:     string(body),
+		Duration: responseTime.Milliseconds(),
+	}, nil
+}
+
+func Tcp(url string) (*message.HttpResponse, error) {
+	currentUrl, err := ExecuteUrl(url)
+	if err != nil {
+		return nil, err
+	}
+
+	if !strings.Contains(currentUrl, ":") {
+		currentUrl = currentUrl + ":80"
+	}
+
+	startTime := time.Now()
+
+	conn, err := net.DialTimeout("tcp", currentUrl, 10*time.Second)
+	if err != nil {
+		return nil, err
+	}
+	defer conn.Close()
+
+	responseTime := time.Since(startTime)
+
+	return &message.HttpResponse{
+		Status:   200,
+		Headers:  make(map[string]string),
+		Body:     "",
 		Duration: responseTime.Milliseconds(),
 	}, nil
 }

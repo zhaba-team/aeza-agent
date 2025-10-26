@@ -20,3 +20,11 @@ type HttpResponse struct {
 	Duration int64             `json:"time_response"`
 	Body     string            `json:"body"`
 }
+
+type PingResponse struct {
+	Count        int     `json:"count"`
+	SuccessCount int     `json:"success_count"`
+	RTTMin       float64 `json:"rtt_min"`
+	RTTMax       float64 `json:"rtt_max"`
+	RTTAvg       float64 `json:"rtt_avg"`
+}

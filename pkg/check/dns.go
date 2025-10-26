@@ -13,6 +13,8 @@ func Dns(url string) (*message.DnsResponse, error) {
 		return nil, err
 	}
 
+	currentUrl = removeHTTPPrefix(currentUrl)
+
 	dnsResponse := new(message.DnsResponse)
 
 	ips, err := net.LookupIP(currentUrl)

@@ -1,6 +1,8 @@
 package check
 
 import (
+	"strings"
+
 	"github.com/prometheus-community/pro-bing"
 	"sourcecraft.dev/zhaba-team/aeza-agent/pkg/message"
 )
@@ -14,6 +16,8 @@ func Ping(url string) (*message.PingResponse, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	currentUrl = removeHTTPPrefix(currentUrl)
 
 	pinger, err := probing.NewPinger(currentUrl)
 	if err != nil {
@@ -34,4 +38,16 @@ func Ping(url string) (*message.PingResponse, error) {
 		RTTMax:       stats.MaxRtt.Minutes(),
 		RTTAvg:       stats.AvgRtt.Seconds(),
 	}, nil
+}
+
+func removeHTTPPrefix(url string) string {
+	if strings.HasPrefix(url, "http://") {
+		return strings.TrimPrefix(url, "http://")
+	}
+
+	if strings.HasPrefix(url, "https://") {
+		return strings.TrimPrefix(url, "https://")
+	}
+
+	return url
 }

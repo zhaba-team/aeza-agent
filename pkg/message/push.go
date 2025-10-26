@@ -28,3 +28,11 @@ type PingResponse struct {
 	RTTMax       float64 `json:"rtt_max"`
 	RTTAvg       float64 `json:"rtt_avg"`
 }
+
+type DnsResponse struct {
+	A    []string `json:"a"`
+	AAAA []string `json:"aaaa"`
+	MX   []string `json:"mx"`
+	NS   []string `json:"ns"`
+	TXT  []string `json:"txt"`
+}
